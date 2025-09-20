@@ -1,0 +1,176 @@
+
+
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welkom – Waste to Wonders</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?
+      family=Montserrat:wght@400;700&
+      family=Open+Sans:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap CSS + Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.jpg" alt="Waste to Wonders logo" height="40" />
+        Waste to Wonders
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="over.html">Over Ons</a></li>
+          <li class="nav-item"><a class="nav-link" href="videos.html">Video’s</a></li>
+          <li class="nav-item"><a class="nav-link" href="game.html">Game</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="extDropdown"
+               data-bs-toggle="dropdown">Externe links</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://pexels.com" target="_blank">Pexels</a></li>
+              <li><a class="dropdown-item" href="https://unsplash.com" target="_blank">Unsplash</a></li>
+              <li><a class="dropdown-item" href="https://getbootstrap.com" target="_blank">Bootstrap</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="d-flex">
+          <button class="btn btn-outline-light" type="button">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="d-flex">
+    <!-- SIDE MENU -->
+    <aside class="sidebar bg-light p-3">
+      <h6>Handige links</h6>
+      <ul class="list-unstyled">
+        <li><a href="https://pexels.com" target="_blank">Pexels</a></li>
+        <li><a href="https://unsplash.com" target="_blank">Unsplash</a></li>
+        <li><a href="https://getbootstrap.com" target="_blank">Bootstrap</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-fill">
+      <!-- HERO SLIDER -->
+      <section id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <a href="over.html">
+              <img src="img/slide1.jpg" class="d-block w-100 slider-img" alt="Over Ons" />
+              <div class="carousel-caption">
+                <h2>Over Ons</h2>
+                <p>Maak kennis met ons team en missie.</p>
+              </div>
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="videos.html">
+              <img src="img/slide2.jpg" class="d-block w-100 slider-img" alt="Video’s" />
+              <div class="carousel-caption">
+                <h2>Video’s</h2>
+                <p>Bekijk onze proces- en promotievideo’s.</p>
+              </div>
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="game.html">
+              <img src="img/slide3.jpg" class="d-block w-100 slider-img" alt="Game" />
+              <div class="carousel-caption">
+                <h2>Game</h2>
+                <p>Speel ons leuke Snake-spelletje.</p>
+              </div>
+            </a>
+          </div>
+          <div class="carousel-item">
+            <a href="contact.html">
+              <img src="img/slide4.jpg" class="d-block w-100 slider-img" alt="Contact" />
+              <div class="carousel-caption">
+                <h2>Contact</h2>
+                <p>Neem direct contact op.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </section>
+
+      <!-- H1 TITLES -->
+      <section class="text-center my-5">
+        <h1 class="fade-in">Welkom bij Waste to Wonders</h1>
+      </section>
+
+      <!-- SECOND H1 SUBSECTION -->
+      <section class="container text-center mb-5">
+        <h1 class="slide-in">Jouw partner in circulair ondernemen</h1>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="container my-5">
+        <div class="row g-4">
+          <div class="col-md-4 text-center">
+            <img src="img/service1.jpg" alt="Compostering" class="service-img mb-3" />
+            <h3>Compostering</h3>
+            <p>Organisch afval omgezet in hoogwaardige compost.</p>
+          </div>
+          <div class="col-md-4 text-center">
+            <img src="img/service2.jpg" alt="Plastic recyclen" class="service-img mb-3" />
+            <h3>Plastic recyclen</h3>
+            <p>Oud plastic verwerkt tot duurzame grondstof.</p>
+          </div>
+          <div class="col-md-4 text-center">
+            <img src="img/service3.jpg" alt="Papierpulp" class="service-img mb-3" />
+            <h3>Papierpulp</h3>
+            <p>Afgedankt papier krijgt een tweede leven als pulp.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3">
+    <small>
+      Waste to Wonders • Markstraat 10, Paramaribo • +597 123-456 •
+      <a href="privacy.html" class="text-warning">Privacy</a>
+    </small>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

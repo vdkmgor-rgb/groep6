@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game – Waste to Wonders</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?
+      family=Montserrat:wght@400;700&
+      family=Open+Sans:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap CSS + Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.jpg" alt="Waste to Wonders logo" height="40" />
+        Waste to Wonders
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navGame">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navGame">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="over.html">Over Ons</a></li>
+          <li class="nav-item"><a class="nav-link" href="videos.html">Video’s</a></li>
+          <li class="nav-item"><a class="nav-link active" href="game.html">Game</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="extGame"
+               data-bs-toggle="dropdown">Externe links</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://pexels.com" target="_blank">Pexels</a></li>
+              <li><a class="dropdown-item" href="https://unsplash.com" target="_blank">Unsplash</a></li>
+              <li><a class="dropdown-item" href="https://getbootstrap.com" target="_blank">Bootstrap</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="d-flex">
+          <button class="btn btn-outline-light" type="button">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="d-flex">
+    <!-- SIDE MENU -->
+    <aside class="sidebar bg-light p-3">
+      <h6>Handige links</h6>
+      <ul class="list-unstyled">
+        <li><a href="https://pexels.com" target="_blank">Pexels</a></li>
+        <li><a href="https://unsplash.com" target="_blank">Unsplash</a></li>
+        <li><a href="https://getbootstrap.com" target="_blank">Bootstrap</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-fill text-center py-5">
+      <h1>Snake Game</h1>
+      <p>Gebruik de pijltjestoetsen om de slang te besturen. Eet de rode blokjes om te groeien!</p>
+      <canvas id="snakeCanvas" width="400" height="400"></canvas>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3">
+    <small>
+      Waste to Wonders • Markstraat 10 • +597 123-456 •
+      <a href="privacy.html" class="text-warning">Privacy</a>
+    </small>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Snake Game Script (MIT License) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('snakeCanvas');
+      const ctx = canvas.getContext('2d');
+      const grid = 20;
+      let count = 0;
+      let snake = { x: 160, y: 160, cells: [], maxCells: 4 };
+      let apple = { x: 320, y: 320 };
+      let dx = grid, dy = 0;
+      function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min)) + min;
+      }
+      function loop() {
+        requestAnimationFrame(loop);
+        if (++count < 4) return;
+        count = 0;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        snake.x += dx; snake.y += dy;
+        if (snake.x < 0) snake.x = canvas.width - grid;
+        if (snake.x >= canvas.width) snake.x = 0;
+        if (snake.y < 0) snake.y = canvas.height - grid;
+        if (snake.y >= canvas.height) snake.y = 0;
+        snake.cells.unshift({ x: snake.x, y: snake.y });
+        if (snake.cells.length > snake.maxCells) snake.cells.pop();
+        ctx.fillStyle = 'red';
+        ctx.fillRect(apple.x, apple.y, grid - 1, grid - 1);
+        ctx.fillStyle = 'lime';
+        snake.cells.forEach((cell, idx) => {
+          ctx.fillRect(cell.x, cell.y, grid - 1, grid - 1);
+          if (cell.x === apple.x && cell.y === apple.y) {
+            snake.maxCells++;
+            apple.x = getRandomInt(0, canvas.width / grid) * grid;
+            apple.y = getRandomInt(0, canvas.height / grid) * grid;
+          }
+          for (let i = idx + 1; i < snake.cells.length; i++) {
+            if (cell.x === snake.cells[i].x && cell.y === snake.cells[i].y) {
+              snake.x = 160; snake.y = 160;
+              snake.cells = []; snake.maxCells = 4;
+              dx = grid; dy = 0;
+            }
+          }
+        });
+      }
+      document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' && dx === 0) dx = -grid, dy = 0;
+        if (e.key === 'ArrowUp' && dy === 0) dx = 0, dy = -grid;
+        if (e.key === 'ArrowRight' && dx === 0) dx = grid, dy = 0;
+        if (e.key === 'ArrowDown' && dy === 0) dx = 0, dy = grid;
+      });
+      requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>

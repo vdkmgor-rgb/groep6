@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Over Ons – Waste to Wonders</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?
+      family=Montserrat:wght@400;700&
+      family=Open+Sans:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap CSS + Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.jpg" alt="Waste to Wonders logo" height="40" />
+        Waste to Wonders
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navOver">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navOver">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="over.html">Over Ons</a></li>
+          <li class="nav-item"><a class="nav-link" href="videos.html">Video’s</a></li>
+          <li class="nav-item"><a class="nav-link" href="game.html">Game</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="extOver"
+               data-bs-toggle="dropdown">Externe links</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://pexels.com" target="_blank">Pexels</a></li>
+              <li><a class="dropdown-item" href="https://unsplash.com" target="_blank">Unsplash</a></li>
+              <li><a class="dropdown-item" href="https://getbootstrap.com" target="_blank">Bootstrap</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="d-flex">
+          <button class="btn btn-outline-light" type="button">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="d-flex">
+    <!-- SIDE MENU -->
+    <aside class="sidebar bg-light p-3">
+      <h6>Handige links</h6>
+      <ul class="list-unstyled">
+        <li><a href="https://pexels.com" target="_blank">Pexels</a></li>
+        <li><a href="https://unsplash.com" target="_blank">Unsplash</a></li>
+        <li><a href="https://getbootstrap.com" target="_blank">Bootstrap</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-fill">
+      <!-- BEDRIJFSINFO -->
+      <section class="container py-5">
+        <h1 class="slide-in">Over Ons</h1>
+        <p>
+          Waste to Wonders is in 2022 opgericht met de missie afval om te zetten in
+          waardevolle grondstoffen. Met expertise in compostering, plastic recycling
+          en papierpulp ontwikkelen wij dagelijks innovatieve circulaire oplossingen.
+        </p>
+      </section>
+
+      <!-- CONTACT, LOCATIE & OPENINGSTIJDEN -->
+      <section class="container bg-light py-5">
+        <h2>Contact & Locatie</h2>
+        <ul>
+          <li>Adres: Markstraat 10, Paramaribo, Suriname</li>
+          <li>Telefoon: +597 123-456</li>
+          <li>E-mail: <a href="mailto:info@wastetowonders.com">info@wastetowonders.com</a></li>
+        </ul>
+        <h3>Openingstijden</h3>
+        <p>Ma–Vr: 9:00–17:00 | Za–Zo: Gesloten</p>
+        <div class="ratio ratio-16x9">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d49369.58!2d-55.24977!3d5.85977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8d85e214a2724273%3A0x3cffb2ab6563f0cb!2sParamaribo!5e0!3m2!1snl!2sus!4v1603936863159!5m2!1snl!2sus"
+            allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+      </section>
+
+      <!-- MISSIE & FORM -->
+      <section class="container py-5">
+        <h2 class="fade-in">Missie & Visie</h2>
+        <p>
+          Wij geloven dat afval geen eindpunt is, maar een nieuw begin. Door kringlopen
+          te sluiten en reststromen te benutten, streven we naar een duurzame toekomst.
+        </p>
+
+        <h3>Stel je vraag</h3>
+        <form class="row g-3 mt-3">
+          <div class="col-md-6">
+            <label for="naam" class="form-label">Naam</label>
+            <input type="text" id="naam" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="emailOver" class="form-label">E-mail</label>
+            <input type="email" id="emailOver" class="form-control" required />
+          </div>
+          <div class="col-12">
+            <label for="berichtOver" class="form-label">Bericht</label>
+            <textarea id="berichtOver" class="form-control" rows="4" required></textarea>
+          </div>
+          <div class="col-12 text-center">
+            <button type="submit" class="btn btn-success px-5">Verstuur</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3">
+    <small>
+      Waste to Wonders • Markstraat 10 • +597 123-456 •
+      <a href="privacy.html" class="text-warning">Privacy</a>
+    </small>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
